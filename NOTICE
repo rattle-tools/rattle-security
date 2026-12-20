@@ -1,0 +1,9 @@
+rattle-security
+Copyright 2026 rattle-tools contributors
+
+This is an unofficial, experimental community project. It is not affiliated with,
+endorsed by, or supported by Anthropic PBC.
+
+Licensed under the Apache License 2.0 (see LICENSE). It is written for the Rattle
+language (https://github.com/anthropics/rattle, Copyright 2026 Anthropic PBC, Apache-2.0)
+and does not include Rattle's source code.

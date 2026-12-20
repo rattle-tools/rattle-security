@@ -1,0 +1,17 @@
+[package]
+name = "rattle-security"
+version = "0.1.0"
+kind = "lib"
+description = "Password hashing (PBKDF2-HMAC-SHA-256) and signed expiring tokens (HMAC-SHA-256) for Rattle; the caller supplies randomness and time; not audited"
+license = "Apache-2.0"
+repository = ""
+
+[toolchain]
+version = "0.2.0"
+
+[registries]
+default = "git+https://github.com/rattle-tools/rattle-registry"
+
+[dependencies]
+rattle-crypto = "^0.1"
+rattle-base64 = "^0.1"

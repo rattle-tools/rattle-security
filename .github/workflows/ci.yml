@@ -1,0 +1,29 @@
+name: ci
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: rattle-tools/setup-rattle@d5a03439d1a164d01f1c1e18240df91b64705531 # v1.1.1
+        with:
+          version: '0.2.0'
+      # rattle-package is fetched at a pinned commit. Set RATTLE_PACKAGE_COMMIT to a commit of rattle-tools/rattle-package.
+      - name: Fetch rattle-package
+        env:
+          RATTLE_PACKAGE_COMMIT: ${{ vars.RATTLE_PACKAGE_COMMIT }}
+        run: |
+          test -n "$RATTLE_PACKAGE_COMMIT" || { echo "set the repository variable RATTLE_PACKAGE_COMMIT"; exit 2; }
+          git clone --quiet https://github.com/rattle-tools/rattle-package "$RUNNER_TEMP/rp"
+          git -C "$RUNNER_TEMP/rp" checkout --quiet "$RATTLE_PACKAGE_COMMIT"
+          echo "$RUNNER_TEMP/rp/bin" >> "$GITHUB_PATH"
+      - name: Test (unproved)
+        run: rattle-package test --locked
+      - name: Verify (proofs)
+        run: rattle-package verify --locked
